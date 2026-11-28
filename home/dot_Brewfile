@@ -45,6 +45,11 @@ brew "python@3.12"
 brew "ruby", link: false
 brew "uv"
 
+# Managing machines (the infra repo)
+brew "age"
+brew "ansible"
+brew "sops"
+
 # VMs and emulation
 brew "lima"
 brew "qemu"
