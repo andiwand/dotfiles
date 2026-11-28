@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Runs again whenever the Brewfile changes. Brewfile hash: {{ include "dot_Brewfile" | sha256sum }}
+set -eu
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Homebrew is missing; install it from https://brew.sh and run chezmoi apply again." >&2
+  exit 1
+fi
+brew bundle --global --no-upgrade
+{{ end -}}

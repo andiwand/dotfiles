@@ -1,0 +1,31 @@
+# Completion
+autoload -Uz compinit && compinit
+
+# Aliases
+alias ll="ls -la"
+
+{{ if eq .chezmoi.os "darwin" -}}
+# Ruby from Homebrew (keg-only)
+if [ -d "/opt/homebrew/opt/ruby/bin" ]; then
+  export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+  export PATH="$(gem environment gemdir)/bin:$PATH"
+fi
+
+# macOS SDK
+SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+SDKROOT="$(realpath "${SDKROOT}/../MacOSX.sdk")"
+export SDKROOT
+
+# nvm
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && . "/opt/homebrew/opt/nvm/nvm.sh"
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && . "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"
+
+{{ end -}}
+# CMake
+export CMAKE_EXPORT_COMPILE_COMMANDS=ON # clangd needs compile_commands.json
+export CMAKE_GENERATOR=Ninja
+export CMAKE_COLOR_DIAGNOSTICS=ON       # keep compiler colours with Ninja
+
+# Machine-specific settings, not tracked
+[ -f "$HOME/.zshrc.local" ] && . "$HOME/.zshrc.local"

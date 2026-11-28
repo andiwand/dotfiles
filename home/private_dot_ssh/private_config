@@ -1,0 +1,11 @@
+# Host entries that are not public (home network, work) live in ~/.ssh/config.d/,
+# which the private infra repo fills.
+Include ~/.ssh/config.d/*
+
+HostkeyAlgorithms +ssh-rsa
+PubkeyAcceptedAlgorithms +ssh-rsa
+
+Host github.com
+   HostName github.com
+   IdentityFile ~/.ssh/id_rsa
+   IdentitiesOnly yes

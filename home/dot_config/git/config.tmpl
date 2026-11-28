@@ -1,0 +1,26 @@
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+{{- $signingKey := joinPath .chezmoi.homeDir ".ssh/id_rsa.pub" }}
+{{- if stat $signingKey }}
+	signingkey = {{ $signingKey }}
+[gpg]
+	format = ssh
+[commit]
+	gpgsign = true
+{{- end }}
+[core]
+	ignorecase = false
+[color]
+	ui = true
+[column]
+	ui = always
+[branch]
+	sort = -committerdate
+[rerere]
+	enabled = true
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f

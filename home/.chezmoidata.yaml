@@ -1,0 +1,4 @@
+# Values the templates use. Machine-specific overrides go in ~/.config/chezmoi/chezmoi.toml
+# under [data].
+name: Andreas Stefl
+email: stefl.andreas@gmail.com

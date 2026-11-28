@@ -1,0 +1,62 @@
+# Installed by `chezmoi apply` (see run_onchange_after_brew-bundle.sh.tmpl).
+# To add something: put it here, then `chezmoi apply`. To capture what you installed by hand:
+# `brew leaves` and copy the new lines over.
+
+# Shell and editors
+brew "chezmoi"
+brew "htop"
+brew "neovim"
+brew "parallel"
+brew "tmux"
+brew "vim"
+
+# Git and forges
+brew "actionlint"
+brew "gh"
+brew "git-lfs"
+brew "glab"
+brew "gnupg"
+
+# C/C++
+brew "boost"
+brew "ccache"
+brew "clang-format"
+brew "cmake"
+brew "doxygen"
+brew "flamegraph"
+brew "gcc"
+brew "gcc@14"
+brew "gperftools"
+brew "llvm"
+brew "ninja"
+brew "qt"
+brew "xcodegen"
+brew "xerces-c"
+
+# Other languages
+brew "go"
+brew "maven"
+brew "mono"
+brew "node"
+brew "nvm"
+brew "pipx"
+brew "python@3.11"
+brew "python@3.12"
+brew "ruby", link: false
+brew "uv"
+
+# VMs and emulation
+brew "lima"
+brew "qemu"
+
+# Misc tools
+brew "dos2unix"
+brew "graphviz"
+brew "lsusb"
+brew "qpdf"
+brew "tidy-html5"
+
+# Apps
+cask "flameshot"
+cask "keepingyouawake"
+cask "maccy"
