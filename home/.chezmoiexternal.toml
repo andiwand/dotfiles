@@ -1,0 +1,5 @@
+# Neovim color scheme, loaded as a native package (no plugin manager needed).
+[".local/share/nvim/site/pack/colors/start/tokyonight.nvim"]
+type = "git-repo"
+url = "https://github.com/folke/tokyonight.nvim.git"
+refreshPeriod = "168h"

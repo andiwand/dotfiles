@@ -58,5 +58,6 @@ brew "tidy-html5"
 
 # Apps
 cask "flameshot"
+cask "ghostty"
 cask "keepingyouawake"
 cask "maccy"

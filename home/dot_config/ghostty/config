@@ -1,0 +1,14 @@
+# Ghostty: https://ghostty.org/docs/config
+# Follows the macOS appearance. The two themes live next to this file in themes/.
+theme = light:tokyonight-day,dark:tokyonight-night
+
+# Ghostty ships JetBrains Mono as its default font.
+font-size = 13
+window-padding-x = 8
+window-padding-y = 6
+
+# Over SSH: copy Ghostty's terminfo to the host on first connect (ssh-terminfo); where that
+# fails, fall back to TERM=xterm-256color and pass COLORTERM along (ssh-env).
+shell-integration-features = ssh-terminfo,ssh-env
+
+macos-option-as-alt = true

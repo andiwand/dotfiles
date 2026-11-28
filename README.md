@@ -39,8 +39,25 @@ chezmoi's conventions: `dot_zshrc` becomes `~/.zshrc`, `private_` sets mode 0600
 | `dot_config/git/config.tmpl`, `ignore`     | `~/.config/git/`                | commits are signed if `~/.ssh/id_rsa.pub` exists |
 | `dot_vimrc`, `dot_config/nvim/init.vim`    | `~/.vimrc`, `~/.config/nvim/`   | Neovim sources the Vim config |
 | `private_dot_ssh/private_config`           | `~/.ssh/config`                 | generic only; hosts come from `~/.ssh/config.d/` |
+| `dot_config/ghostty/`                      | `~/.config/ghostty/`            | terminal; Tokyo Night themes in `themes/` |
+| `dot_config/tmux/tmux.conf`                | `~/.config/tmux/tmux.conf`      | truecolor, OSC 52 clipboard, ANSI-colored bar |
+| `.chezmoiexternal.toml`                    | `~/.local/share/nvim/site/pack/` | clones tokyonight.nvim |
 | `dot_Brewfile`                             | `~/.Brewfile`                   | macOS only |
 | `run_onchange_after_brew-bundle.sh.tmpl`   | (script)                        | runs `brew bundle` when the Brewfile changes |
+
+## Colors
+
+Everything uses [Tokyo Night](https://github.com/folke/tokyonight.nvim): Night when macOS is
+dark, Day when it is light.
+
+- The colors come from the terminal on the machine you sit at, never from the remote host. Ghostty
+  holds the palette (`dot_config/ghostty/themes/`) and switches with the system appearance.
+- The prompt, `ls`, `grep`, git and the tmux bar only use the 16 ANSI colors, so they show in
+  Tokyo Night locally, in tmux, and over any number of SSH hops, and follow light/dark too. Vim
+  with its default scheme does the same.
+- Neovim 0.10+ uses the full truecolor theme and asks the terminal whether it is dark or light.
+- Over SSH, Ghostty installs its terminfo on the host or falls back to `xterm-256color`. On hosts
+  that `infra` manages, `ncurses-term` provides `tmux-256color` and sshd accepts `COLORTERM`.
 
 ## What stays out of this repo
 
