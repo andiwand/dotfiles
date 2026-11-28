@@ -8,3 +8,7 @@ export PATH="$PATH:$HOME/.docker/bin"
 {{ end -}}
 # pipx, uv tools, chezmoi
 export PATH="$PATH:$HOME/.local/bin"
+
+# SOPS finds the age key in the same place on every OS (on macOS it would look in
+# ~/Library/Application Support otherwise).
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
