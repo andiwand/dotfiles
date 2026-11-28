@@ -1,3 +1,13 @@
+# On a host reached over SSH, start in tmux: one session "main" that survives disconnects.
+# Detaching (prefix d) ends the SSH session. Locally the terminal stays plain, with native
+# scrolling and selection. Skipped inside tmux, for non-interactive use (scp, rsync, ssh host cmd)
+# and in IDE terminals.
+if [[ -o interactive && -n "$SSH_CONNECTION" && -z "$TMUX" && -t 0 \
+      && "$TERM_PROGRAM" != vscode && "$TERMINAL_EMULATOR" != JetBrains-JediTerm ]] \
+   && command -v tmux >/dev/null; then
+  exec tmux new-session -A -s main
+fi
+
 # Completion
 autoload -Uz compinit && compinit
 

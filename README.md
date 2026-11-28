@@ -45,6 +45,17 @@ chezmoi's conventions: `dot_zshrc` becomes `~/.zshrc`, `private_` sets mode 0600
 | `dot_Brewfile`                             | `~/.Brewfile`                   | macOS only |
 | `run_onchange_after_brew-bundle.sh.tmpl`   | (script)                        | runs `brew bundle` when the Brewfile changes |
 
+## tmux
+
+On hosts you SSH into, the shell attaches to a tmux session called `main` (created on first use),
+so work survives a dropped connection. Detach with `C-b d`, which also ends the SSH session.
+Locally there is no tmux by default: Ghostty's own scrollback, selection, tabs and splits work
+natively, which they cannot inside tmux.
+
+Inside tmux, the mouse wheel scrolls tmux's history, and dragging selects (scrolling along) and
+copies to the local clipboard, also through SSH. Shift+drag gives Ghostty's native selection of
+the visible screen.
+
 ## Colors
 
 Everything uses [Tokyo Night](https://github.com/folke/tokyonight.nvim): Night when macOS is
