@@ -48,6 +48,7 @@ brew "uv"
 # Managing machines (the infra repo)
 brew "age"
 brew "ansible"
+brew "ansible-lint"
 brew "sops"
 
 # VMs and emulation
